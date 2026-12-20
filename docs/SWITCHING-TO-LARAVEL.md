@@ -16,25 +16,25 @@ This checklist describes the client cutover only. The HTTP transport uses creden
 
 All Phase 3 HTTP paths resolve from `lib/api/contract-source.json`; service implementations and mock parity live in `lib/api/modules.ts`.
 
-| Service function | HTTP route(s) |
-|---|---|
-| `requestsApi.list/get/create/update/remove` | `GET /requests`, `GET/PATCH/DELETE /requests/{id}`; `requestsApi.submit` uses `POST /requests`; `confirm` and `reopen` use their action routes |
-| `vendorsModuleApi` | `GET/POST /vendors`, `GET/PATCH/DELETE /vendors/{id}` |
-| `contractsModuleApi` | `GET/POST /contracts`, `GET/PATCH/DELETE /contracts/{id}`, `GET /contracts/coverage?assetId=…` |
-| `partsModuleApi` | `GET/POST /inventory/parts`, `GET/PATCH/DELETE /inventory/parts/{id}` |
-| `stockMovementsApi.list` | `GET /inventory/movements` |
-| `purchaseRequestsApi.list/create/approve` | `GET/POST /inventory/purchase-requests`, `POST /inventory/purchase-requests/{id}/approve` |
-| `inventoryApi.receive/issue/reserve/release` | `POST /inventory/receive`, `/inventory/issue`, `/inventory/reserve`, `/inventory/release` |
-| `cylinderRecordsApi` | `GET/POST /cylinders`, `GET/PATCH/DELETE /cylinders/{id}` |
-| `cylinderLedgerApi.events/snapshot/issue/receive/sendRefill/returnEmpty/outOfService/reverse` | `GET /cylinders/events`, `GET /cylinders/snapshot`, cylinder movement routes, and `POST /cylinders/events/{eventId}/reverse` |
-| `maintenancePlansModuleApi` | `GET/POST /maintenance/plans`, `GET/PATCH/DELETE /maintenance/plans/{id}` |
-| `maintenanceOccurrencesModuleApi` | `GET/POST /maintenance/occurrences`, `GET/PATCH/DELETE /maintenance/occurrences/{id}` |
-| `maintenanceApi.completeOccurrence` | `POST /maintenance/occurrences/{id}/complete` |
-| `calibrationRecordsModuleApi` | `GET/POST /maintenance/calibrations`, `GET/PATCH/DELETE /maintenance/calibrations/{id}` |
-| `reportApi.summary` | `GET /reports/summary` |
-| `auditApi.list` | `GET /audit` |
-| `notificationsApi.list/unreadCount/markRead/markAllRead` | `GET /notifications`, `GET /notifications/unread-count`, `POST /notifications/{id}/read`, `POST /notifications/read-all` |
-| `settingsApi.backup` | `GET /settings/backup` |
-| `usersApi.list/create/update/unlock/resetPassword` | `GET/POST /users`, `PATCH /users/{id}`, `POST /users/{id}/unlock`, `POST /users/{id}/reset-password` |
+| Service function                                                                              | HTTP route(s)                                                                                                                                  |
+| --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `requestsApi.list/get/create/update/remove`                                                   | `GET /requests`, `GET/PATCH/DELETE /requests/{id}`; `requestsApi.submit` uses `POST /requests`; `confirm` and `reopen` use their action routes |
+| `vendorsModuleApi`                                                                            | `GET/POST /vendors`, `GET/PATCH/DELETE /vendors/{id}`                                                                                          |
+| `contractsModuleApi`                                                                          | `GET/POST /contracts`, `GET/PATCH/DELETE /contracts/{id}`, `GET /contracts/coverage?assetId=…`                                                 |
+| `partsModuleApi`                                                                              | `GET/POST /inventory/parts`, `GET/PATCH/DELETE /inventory/parts/{id}`                                                                          |
+| `stockMovementsApi.list`                                                                      | `GET /inventory/movements`                                                                                                                     |
+| `purchaseRequestsApi.list/create/approve`                                                     | `GET/POST /inventory/purchase-requests`, `POST /inventory/purchase-requests/{id}/approve`                                                      |
+| `inventoryApi.receive/issue/reserve/release`                                                  | `POST /inventory/receive`, `/inventory/issue`, `/inventory/reserve`, `/inventory/release`                                                      |
+| `cylinderRecordsApi`                                                                          | `GET/POST /cylinders`, `GET/PATCH/DELETE /cylinders/{id}`                                                                                      |
+| `cylinderLedgerApi.events/snapshot/issue/receive/sendRefill/returnEmpty/outOfService/reverse` | `GET /cylinders/events`, `GET /cylinders/snapshot`, cylinder movement routes, and `POST /cylinders/events/{eventId}/reverse`                   |
+| `maintenancePlansModuleApi`                                                                   | `GET/POST /maintenance/plans`, `GET/PATCH/DELETE /maintenance/plans/{id}`                                                                      |
+| `maintenanceOccurrencesModuleApi`                                                             | `GET/POST /maintenance/occurrences`, `GET/PATCH/DELETE /maintenance/occurrences/{id}`                                                          |
+| `maintenanceApi.completeOccurrence`                                                           | `POST /maintenance/occurrences/{id}/complete`                                                                                                  |
+| `calibrationRecordsModuleApi`                                                                 | `GET/POST /maintenance/calibrations`, `GET/PATCH/DELETE /maintenance/calibrations/{id}`                                                        |
+| `reportApi.summary`                                                                           | `GET /reports/summary`                                                                                                                         |
+| `auditApi.list`                                                                               | `GET /audit`                                                                                                                                   |
+| `notificationsApi.list/unreadCount/markRead/markAllRead`                                      | `GET /notifications`, `GET /notifications/unread-count`, `POST /notifications/{id}/read`, `POST /notifications/read-all`                       |
+| `settingsApi.backup`                                                                          | `GET /settings/backup`                                                                                                                         |
+| `usersApi.list/create/update/unlock/resetPassword`                                            | `GET/POST /users`, `PATCH /users/{id}`, `POST /users/{id}/unlock`, `POST /users/{id}/reset-password`                                           |
 
 The HTTP surface for baseline modules that remain outside the Phase 3 module-service migration is not represented by this table; consult their existing API service files before migrating them. The dashboard summary is currently not implemented in the module API; its proposed payload is recorded in the generated API contract and must not be treated as an available server endpoint.

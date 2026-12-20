@@ -1,2 +1,2 @@
-'use client'
-export { RouteErrorBoundary as default } from '@/components/route-boundaries'
+"use client";
+export { RouteErrorBoundary as default } from "@/components/route-boundaries";

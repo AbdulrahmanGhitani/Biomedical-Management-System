@@ -1,5 +1,5 @@
-import { PageLoading } from '@/components/api-states'
+import { PageLoading } from "@/components/api-states";
 
 export default function Loading() {
-  return <PageLoading label="Loading work orders" />
+  return <PageLoading label="Loading work orders" />;
 }

@@ -34,12 +34,7 @@
     }
   },
   "enums": {
-    "workOrderPriority": [
-      "low",
-      "medium",
-      "high",
-      "critical"
-    ],
+    "workOrderPriority": ["low", "medium", "high", "critical"],
     "workOrderStatus": [
       "submitted",
       "triaged",
@@ -52,12 +47,7 @@
       "cancelled",
       "reopened"
     ],
-    "purchaseRequestStatus": [
-      "pending",
-      "approved",
-      "rejected",
-      "received"
-    ],
+    "purchaseRequestStatus": ["pending", "approved", "rejected", "received"],
     "cylinderStatus": [
       "full",
       "in_use",
@@ -66,16 +56,8 @@
       "at_supplier",
       "out_of_service"
     ],
-    "maintenanceStatus": [
-      "scheduled",
-      "due_soon",
-      "overdue",
-      "completed"
-    ],
-    "calibrationResult": [
-      "passed",
-      "failed"
-    ]
+    "maintenanceStatus": ["scheduled", "due_soon", "overdue", "completed"],
+    "calibrationResult": ["passed", "failed"]
   },
   "errors": [
     "network",

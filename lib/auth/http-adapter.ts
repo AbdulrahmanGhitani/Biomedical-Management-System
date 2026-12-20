@@ -1,5 +1,5 @@
-import { AuthError } from './types'
-import type { AuthAdapter } from './types'
+import { AuthError } from "./types";
+import type { AuthAdapter } from "./types";
 
 /**
  * Laravel Sanctum SPA-cookie contract (intentionally inactive):
@@ -16,15 +16,29 @@ import type { AuthAdapter } from './types'
  * deliberately configured, methods fail closed rather than contacting a host.
  */
 function notConfigured(): never {
-  throw new AuthError('not-configured', 'HTTP authentication is not configured.')
+  throw new AuthError("not-configured", "HTTP authentication is not configured.");
 }
 
 export const httpAuthAdapter: AuthAdapter = {
-  async login() { return notConfigured() },
-  async logout() { return notConfigured() },
-  async getSession() { return null },
-  async refresh() { return null },
-  async changePassword() { return notConfigured() },
-  async requestPasswordReset() { return notConfigured() },
-  async confirmPasswordReset() { return notConfigured() },
-}
+  async login() {
+    return notConfigured();
+  },
+  async logout() {
+    return notConfigured();
+  },
+  async getSession() {
+    return null;
+  },
+  async refresh() {
+    return null;
+  },
+  async changePassword() {
+    return notConfigured();
+  },
+  async requestPasswordReset() {
+    return notConfigured();
+  },
+  async confirmPasswordReset() {
+    return notConfigured();
+  },
+};

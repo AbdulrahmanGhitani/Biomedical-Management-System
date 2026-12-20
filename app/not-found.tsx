@@ -1,5 +1,5 @@
-import { ErrorStatus } from '@/components/error-status'
+import { ErrorStatus } from "@/components/error-status";
 
 export default function NotFound() {
-  return <ErrorStatus status={404} />
+  return <ErrorStatus status={404} />;
 }

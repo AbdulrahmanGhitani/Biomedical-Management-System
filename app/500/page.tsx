@@ -1,5 +1,5 @@
-import { ErrorStatus } from '@/components/error-status'
+import { ErrorStatus } from "@/components/error-status";
 
 export default function ServerErrorRoutePage() {
-  return <ErrorStatus status={500} />
+  return <ErrorStatus status={500} />;
 }

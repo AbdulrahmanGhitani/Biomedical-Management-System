@@ -43,21 +43,21 @@ The app is designed for an isolated hospital network. It uses local mock data an
 
 Keep the service signatures consumed by pages and replace the implementation in `lib/api/index.ts` with `fetch` calls. Use the following REST resources:
 
-| Service | Endpoints |
-| --- | --- |
-| Assets | `GET/POST /api/assets`, `GET/PATCH/DELETE /api/assets/:id` |
-| Departments | `GET/POST /api/departments`, `GET/PATCH/DELETE /api/departments/:id` |
-| Work orders | `GET/POST /api/work-orders`, `GET/PATCH/DELETE /api/work-orders/:id` |
-| Ambulances | `GET/POST /api/ambulances`, `GET/PATCH/DELETE /api/ambulances/:id` |
-| Cylinders | `GET/POST /api/cylinders`, `GET/PATCH/DELETE /api/cylinders/:id` |
-| Vendors | `GET/POST /api/vendors`, `GET/PATCH/DELETE /api/vendors/:id` |
-| Contracts | `GET/POST /api/contracts`, `GET/PATCH/DELETE /api/contracts/:id` |
-| Maintenance plans | `GET/POST /api/maintenance-plans`, `GET/PATCH/DELETE /api/maintenance-plans/:id` |
+| Service                 | Endpoints                                                                                    |
+| ----------------------- | -------------------------------------------------------------------------------------------- |
+| Assets                  | `GET/POST /api/assets`, `GET/PATCH/DELETE /api/assets/:id`                                   |
+| Departments             | `GET/POST /api/departments`, `GET/PATCH/DELETE /api/departments/:id`                         |
+| Work orders             | `GET/POST /api/work-orders`, `GET/PATCH/DELETE /api/work-orders/:id`                         |
+| Ambulances              | `GET/POST /api/ambulances`, `GET/PATCH/DELETE /api/ambulances/:id`                           |
+| Cylinders               | `GET/POST /api/cylinders`, `GET/PATCH/DELETE /api/cylinders/:id`                             |
+| Vendors                 | `GET/POST /api/vendors`, `GET/PATCH/DELETE /api/vendors/:id`                                 |
+| Contracts               | `GET/POST /api/contracts`, `GET/PATCH/DELETE /api/contracts/:id`                             |
+| Maintenance plans       | `GET/POST /api/maintenance-plans`, `GET/PATCH/DELETE /api/maintenance-plans/:id`             |
 | Maintenance occurrences | `GET/POST /api/maintenance-occurrences`, `GET/PATCH/DELETE /api/maintenance-occurrences/:id` |
-| Calibration records | `GET/POST /api/calibration-records`, `GET/PATCH/DELETE /api/calibration-records/:id` |
-| Spare parts | `GET/POST /api/spare-parts`, `GET/PATCH/DELETE /api/spare-parts/:id` |
-| Stock movements | `GET/POST /api/stock-movements`, `GET/PATCH/DELETE /api/stock-movements/:id` |
-| Audit logs | `GET /api/audit-logs` |
+| Calibration records     | `GET/POST /api/calibration-records`, `GET/PATCH/DELETE /api/calibration-records/:id`         |
+| Spare parts             | `GET/POST /api/spare-parts`, `GET/PATCH/DELETE /api/spare-parts/:id`                         |
+| Stock movements         | `GET/POST /api/stock-movements`, `GET/PATCH/DELETE /api/stock-movements/:id`                 |
+| Audit logs              | `GET /api/audit-logs`                                                                        |
 
 Use `PATCH` for partial updates, return JSON with consistent validation errors, and preserve the existing `id` fields. Asset deletion should map to a Laravel decommission transition, not a destructive delete.
 

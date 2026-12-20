@@ -1,1 +1,1 @@
-export { RouteNotFoundBoundary as default } from '@/components/route-boundaries'
+export { RouteNotFoundBoundary as default } from "@/components/route-boundaries";

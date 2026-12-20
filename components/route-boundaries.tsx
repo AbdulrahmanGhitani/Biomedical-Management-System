@@ -1,11 +1,16 @@
-'use client'
+"use client";
 
-import { ErrorStatus } from '@/components/error-status'
+import { ErrorStatus } from "@/components/error-status";
 
-export function RouteErrorBoundary({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
-  return <ErrorStatus status={500} onRetry={reset} />
+export function RouteErrorBoundary({
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  return <ErrorStatus status={500} onRetry={reset} />;
 }
 
 export function RouteNotFoundBoundary() {
-  return <ErrorStatus status={404} />
+  return <ErrorStatus status={404} />;
 }
