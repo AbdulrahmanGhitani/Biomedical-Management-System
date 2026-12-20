@@ -1,0 +1,435 @@
+{
+  "version": 1,
+  "modules": {
+    "assets": true,
+    "workOrders": true,
+    "requests": true,
+    "departments": true,
+    "ambulances": true,
+    "cylinders": true,
+    "contracts": true,
+    "vendors": true,
+    "parts": true,
+    "maintenance": true,
+    "logs": true,
+    "users": true,
+    "reports": true,
+    "notifications": true,
+    "audit": true
+  },
+  "pagination": {
+    "query": {
+      "page": "1-based positive integer",
+      "perPage": "positive integer, maximum 100",
+      "search": "optional text",
+      "sortBy": "allowlisted field name",
+      "sortDirection": "asc | desc",
+      "filters": "filter[field]=value; arrays are comma-separated"
+    },
+    "response": {
+      "page": "positive integer",
+      "perPage": "positive integer",
+      "total": "non-negative integer",
+      "lastPage": "positive integer"
+    }
+  },
+  "enums": {
+    "workOrderPriority": [
+      "low",
+      "medium",
+      "high",
+      "critical"
+    ],
+    "workOrderStatus": [
+      "submitted",
+      "triaged",
+      "assigned",
+      "in_progress",
+      "awaiting_parts",
+      "awaiting_verification",
+      "completed",
+      "closed",
+      "cancelled",
+      "reopened"
+    ],
+    "purchaseRequestStatus": [
+      "pending",
+      "approved",
+      "rejected",
+      "received"
+    ],
+    "cylinderStatus": [
+      "full",
+      "in_use",
+      "empty",
+      "awaiting_refill",
+      "at_supplier",
+      "out_of_service"
+    ],
+    "maintenanceStatus": [
+      "scheduled",
+      "due_soon",
+      "overdue",
+      "completed"
+    ],
+    "calibrationResult": [
+      "passed",
+      "failed"
+    ]
+  },
+  "errors": [
+    "network",
+    "timeout",
+    "bad_request",
+    "unauthenticated",
+    "forbidden",
+    "not_found",
+    "conflict",
+    "validation",
+    "rate_limited",
+    "server",
+    "unexpected_response",
+    "unknown"
+  ],
+  "endpoints": {
+    "requests.list": {
+      "method": "GET | POST | PATCH | DELETE",
+      "path": "/requests[/{id}]",
+      "query": "list: pagination, search, filters",
+      "request": "WorkOrder DTO for create; allowlisted partial WorkOrder DTO for update",
+      "response": "ApiEnvelope<WorkOrder | WorkOrder[] | {success:boolean}>",
+      "permission": "workOrders.view/create/update/delete; enforce department scope"
+    },
+    "requests.create": {
+      "method": "POST",
+      "path": "/requests",
+      "query": "none",
+      "request": "ServiceRequestInput: title, assetId, priority, dueDate",
+      "response": "ApiEnvelope<WorkOrder>",
+      "permission": "workOrders.create or workOrders.manage; enforce asset department scope"
+    },
+    "requests.confirm": {
+      "method": "POST",
+      "path": "/requests/{id}/confirm",
+      "query": "none",
+      "request": "{}",
+      "response": "ApiEnvelope<WorkOrder>",
+      "permission": "workOrders.manage"
+    },
+    "requests.reopen": {
+      "method": "POST",
+      "path": "/requests/{id}/reopen",
+      "query": "none",
+      "request": "{}",
+      "response": "ApiEnvelope<WorkOrder>",
+      "permission": "workOrders.manage"
+    },
+    "vendors.crud": {
+      "method": "GET | POST | PATCH | DELETE",
+      "path": "/vendors[/{id}]",
+      "query": "list: pagination, search, filters",
+      "request": "Vendor DTO; update uses allowlisted partial fields",
+      "response": "ApiEnvelope<Vendor | Vendor[] | {success:boolean}>",
+      "permission": "contracts.view for reads; contracts.manage for mutations"
+    },
+    "contracts.crud": {
+      "method": "GET | POST | PATCH | DELETE",
+      "path": "/contracts[/{id}]",
+      "query": "list: pagination, search, filters",
+      "request": "Contract DTO; update uses allowlisted partial fields",
+      "response": "ApiEnvelope<Contract | Contract[] | {success:boolean}>",
+      "permission": "contracts.view for reads; contracts.manage for mutations"
+    },
+    "contracts.coverage": {
+      "method": "GET",
+      "path": "/contracts/coverage",
+      "query": "assetId (required)",
+      "request": "none",
+      "response": "ApiEnvelope<{assetId,type,contractId?,endDate?}>",
+      "permission": "contracts.view and asset-level scope"
+    },
+    "parts.crud": {
+      "method": "GET | POST | PATCH | DELETE",
+      "path": "/inventory/parts[/{id}]",
+      "query": "list: pagination, search, filters",
+      "request": "SparePart DTO; reserved must not exceed quantity",
+      "response": "ApiEnvelope<SparePart | SparePart[] | {success:boolean}>",
+      "permission": "inventory.view for reads; inventory.manage for mutations"
+    },
+    "maintenance.plans": {
+      "method": "GET | POST | PATCH | DELETE",
+      "path": "/maintenance/plans[/{id}]",
+      "query": "list: pagination, search, filters",
+      "request": "MaintenancePlan DTO",
+      "response": "ApiEnvelope<MaintenancePlan | MaintenancePlan[] | {success:boolean}>",
+      "permission": "maintenance.view for reads; maintenance.manage for mutations"
+    },
+    "maintenance.occurrences": {
+      "method": "GET | POST | PATCH | DELETE",
+      "path": "/maintenance/occurrences[/{id}]",
+      "query": "list: pagination, search, filters",
+      "request": "MaintenanceOccurrence DTO",
+      "response": "ApiEnvelope<MaintenanceOccurrence | MaintenanceOccurrence[] | {success:boolean}>",
+      "permission": "maintenance.view and asset-level scope"
+    },
+    "maintenance.complete": {
+      "method": "POST",
+      "path": "/maintenance/occurrences/{id}/complete",
+      "query": "none",
+      "request": "MaintenanceCompletionInput",
+      "response": "ApiEnvelope<MaintenanceCompletion>",
+      "permission": "maintenance.manage and asset-level scope"
+    },
+    "maintenance.calibrations": {
+      "method": "GET | POST | PATCH | DELETE",
+      "path": "/maintenance/calibrations[/{id}]",
+      "query": "list: pagination, search, filters",
+      "request": "CalibrationRecord DTO",
+      "response": "ApiEnvelope<CalibrationRecord | CalibrationRecord[] | {success:boolean}>",
+      "permission": "maintenance.view for reads; maintenance.manage for mutations"
+    },
+    "inventory.movements": {
+      "method": "GET",
+      "path": "/inventory/movements",
+      "query": "pagination, search, filters",
+      "request": "none",
+      "response": "ApiEnvelope<StockMovement[]>",
+      "permission": "inventory.view"
+    },
+    "inventory.purchaseRequests.list": {
+      "method": "GET",
+      "path": "/inventory/purchase-requests",
+      "query": "pagination, search, filters",
+      "request": "none",
+      "response": "ApiEnvelope<PurchaseRequest[]>",
+      "permission": "inventory.view"
+    },
+    "inventory.purchaseRequests.create": {
+      "method": "POST",
+      "path": "/inventory/purchase-requests",
+      "query": "none",
+      "request": "PurchaseRequestInput",
+      "response": "ApiEnvelope<PurchaseRequest>",
+      "permission": "inventory.manage"
+    },
+    "inventory.purchaseRequests.approve": {
+      "method": "POST",
+      "path": "/inventory/purchase-requests/{id}/approve",
+      "query": "none",
+      "request": "{}",
+      "response": "ApiEnvelope<PurchaseRequest>",
+      "permission": "inventory.approve; requester cannot approve own request"
+    },
+    "inventory.receive": {
+      "method": "POST",
+      "path": "/inventory/receive",
+      "query": "none",
+      "request": "InventoryTransactionInput: partId, quantity, reason, workOrderId?",
+      "response": "ApiEnvelope<InventoryTransactionResult>",
+      "permission": "inventory.manage; enforce quantity and work-order scope"
+    },
+    "inventory.issue": {
+      "method": "POST",
+      "path": "/inventory/issue",
+      "query": "none",
+      "request": "InventoryTransactionInput: partId, quantity, reason, workOrderId?",
+      "response": "ApiEnvelope<InventoryTransactionResult>",
+      "permission": "inventory.manage; enforce quantity and work-order scope"
+    },
+    "inventory.reserve": {
+      "method": "POST",
+      "path": "/inventory/reserve",
+      "query": "none",
+      "request": "InventoryTransactionInput: partId, quantity, reason, workOrderId?",
+      "response": "ApiEnvelope<InventoryTransactionResult>",
+      "permission": "inventory.manage; enforce quantity and work-order scope"
+    },
+    "inventory.release": {
+      "method": "POST",
+      "path": "/inventory/release",
+      "query": "none",
+      "request": "InventoryTransactionInput: partId, quantity, reason, workOrderId?",
+      "response": "ApiEnvelope<InventoryTransactionResult>",
+      "permission": "inventory.manage; enforce quantity and work-order scope"
+    },
+    "cylinders.records": {
+      "method": "GET | POST | PATCH | DELETE",
+      "path": "/cylinders[/{id}]",
+      "query": "list: pagination, search, filters",
+      "request": "Cylinder DTO",
+      "response": "ApiEnvelope<Cylinder | Cylinder[] | {success:boolean}>",
+      "permission": "cylinders.view for reads; cylinders.manage for mutations"
+    },
+    "cylinders.events": {
+      "method": "GET",
+      "path": "/cylinders/events",
+      "query": "pagination, search, filters",
+      "request": "none",
+      "response": "ApiEnvelope<CylinderEvent[]>",
+      "permission": "cylinders.view and cylinder scope"
+    },
+    "cylinders.snapshot": {
+      "method": "GET",
+      "path": "/cylinders/snapshot",
+      "query": "none",
+      "request": "none",
+      "response": "ApiEnvelope<CylinderSnapshot>",
+      "permission": "cylinders.view and cylinder scope"
+    },
+    "cylinders.issue": {
+      "method": "POST",
+      "path": "/cylinders/issue",
+      "query": "none",
+      "request": "CylinderMovementInput",
+      "response": "ApiEnvelope<CylinderMovementResult>",
+      "permission": "cylinders.manage or authorized ambulance/staff movement; validate ownership"
+    },
+    "cylinders.receive": {
+      "method": "POST",
+      "path": "/cylinders/receive",
+      "query": "none",
+      "request": "CylinderMovementInput",
+      "response": "ApiEnvelope<CylinderMovementResult>",
+      "permission": "cylinders.manage or authorized ambulance/staff movement; validate ownership"
+    },
+    "cylinders.sendRefill": {
+      "method": "POST",
+      "path": "/cylinders/send-refill",
+      "query": "none",
+      "request": "CylinderMovementInput",
+      "response": "ApiEnvelope<CylinderMovementResult>",
+      "permission": "cylinders.manage or authorized ambulance/staff movement; validate ownership"
+    },
+    "cylinders.returnEmpty": {
+      "method": "POST",
+      "path": "/cylinders/return-empty",
+      "query": "none",
+      "request": "CylinderMovementInput",
+      "response": "ApiEnvelope<CylinderMovementResult>",
+      "permission": "cylinders.manage or authorized ambulance/staff movement; validate ownership"
+    },
+    "cylinders.outOfService": {
+      "method": "POST",
+      "path": "/cylinders/out-of-service",
+      "query": "none",
+      "request": "CylinderMovementInput",
+      "response": "ApiEnvelope<CylinderMovementResult>",
+      "permission": "cylinders.manage or authorized ambulance/staff movement; validate ownership"
+    },
+    "cylinders.reverse": {
+      "method": "POST",
+      "path": "/cylinders/events/{eventId}/reverse",
+      "query": "none",
+      "request": "{}",
+      "response": "ApiEnvelope<CylinderMovementResult>",
+      "permission": "cylinders.manage and source-event ownership"
+    },
+    "reports.summary": {
+      "method": "GET",
+      "path": "/reports/summary",
+      "query": "filter[from], filter[to], filter[departmentId], filter[category]",
+      "request": "none",
+      "response": "ApiEnvelope<ReportSummary>",
+      "permission": "reports.view; costs additionally require reports.cost; apply department scope"
+    },
+    "audit.list": {
+      "method": "GET",
+      "path": "/audit",
+      "query": "pagination, search, filters",
+      "request": "none",
+      "response": "ApiEnvelope<AuditLog[]>",
+      "permission": "admin, supervisor, or management; read-only"
+    },
+    "notifications.list": {
+      "method": "GET",
+      "path": "/notifications",
+      "query": "pagination; filter[unread]=true",
+      "request": "none",
+      "response": "ApiEnvelope<Notification[]>",
+      "permission": "authenticated; return only the current user's notifications"
+    },
+    "notifications.count": {
+      "method": "GET",
+      "path": "/notifications/unread-count",
+      "query": "none",
+      "request": "none",
+      "response": "ApiEnvelope<{count:number}>",
+      "permission": "authenticated; current user only"
+    },
+    "notifications.read": {
+      "method": "POST",
+      "path": "/notifications/{id}/read",
+      "query": "none",
+      "request": "{}",
+      "response": "ApiEnvelope<{success:boolean}>",
+      "permission": "authenticated; notification owner only"
+    },
+    "notifications.readAll": {
+      "method": "POST",
+      "path": "/notifications/read-all",
+      "query": "none",
+      "request": "{}",
+      "response": "ApiEnvelope<{success:boolean}>",
+      "permission": "authenticated; current user only"
+    },
+    "users.list": {
+      "method": "GET",
+      "path": "/users",
+      "query": "pagination, search, filter[role], filter[active]",
+      "request": "none",
+      "response": "ApiEnvelope<ManagedUser[]>",
+      "permission": "admin only"
+    },
+    "users.create": {
+      "method": "POST",
+      "path": "/users",
+      "query": "none",
+      "request": "AuthUserInput: name, email, role, departmentIds",
+      "response": "ApiEnvelope<UserCreateResult>",
+      "permission": "admin only"
+    },
+    "users.update": {
+      "method": "PATCH",
+      "path": "/users/{id}",
+      "query": "none",
+      "request": "allowlisted AuthUserInput fields and active",
+      "response": "ApiEnvelope<ManagedUser>",
+      "permission": "admin only; cannot remove own admin access or last active admin"
+    },
+    "users.unlock": {
+      "method": "POST",
+      "path": "/users/{id}/unlock",
+      "query": "none",
+      "request": "{}",
+      "response": "ApiEnvelope<{success:boolean}>",
+      "permission": "admin only"
+    },
+    "users.resetPassword": {
+      "method": "POST",
+      "path": "/users/{id}/reset-password",
+      "query": "none",
+      "request": "{}",
+      "response": "ApiEnvelope<UserCreateResult>",
+      "permission": "admin only"
+    },
+    "settings.backup": {
+      "method": "GET",
+      "path": "/settings/backup",
+      "query": "none",
+      "request": "none",
+      "response": "ApiEnvelope<AppData>",
+      "permission": "admin only; audit the export"
+    }
+  },
+  "dashboardSummary": {
+    "status": "not implemented in the module API yet",
+    "proposedShape": "ApiEnvelope<{kpis:Record<string,number>, widgets:Record<string,unknown>, generatedAt:string}>"
+  },
+  "rules": {
+    "envelope": "Successful responses are {data:T, meta?:{page,perPage,total,lastPage}}.",
+    "errors": "Errors use {message?, errors?:Record<string,string|string[]>, code?}; clients show translated message keys and never raw server messages.",
+    "idempotency": "POST creates accept Idempotency-Key; reuse only for the same unchanged operation. Other POST actions must not be automatically retried.",
+    "versioning": "PATCH and DELETE support If-Match when a version is available; return 409 for stale/conflicting writes.",
+    "ids": "Validate IDs against ^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$ and enforce tenant, owner, and department scope server-side."
+  }
+}
