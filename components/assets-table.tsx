@@ -77,7 +77,7 @@ export function AssetTable({
       <thead className="border-b bg-muted/40 text-start text-xs text-muted-foreground">
         <tr>
           {hasSelection && (
-            <th className="sticky start-0 z-10 bg-muted/40 p-3">
+            <th className="bg-muted/40 p-3 md:sticky md:start-0 md:z-10">
               <input
                 type="checkbox"
                 checked={pageSelected}
@@ -90,7 +90,7 @@ export function AssetTable({
             </th>
           )}
           <th
-            className={`sticky ${hasSelection ? "start-10" : "start-0"} z-10 border-e bg-muted/40 p-4 text-start font-medium`}
+            className={`border-e bg-muted/40 p-4 text-start font-medium md:sticky md:z-10 ${hasSelection ? "md:start-10" : "md:start-0"}`}
           >
             {t("assetName")}
           </th>
@@ -116,7 +116,9 @@ export function AssetTable({
               )}
             </>
           )}
-          <th className="sticky end-0 z-10 bg-muted/40 p-4 text-end font-medium">{t("actions")}</th>
+          <th className="bg-muted/40 p-4 text-end font-medium md:sticky md:end-0 md:z-10">
+            {t("actions")}
+          </th>
         </tr>
       </thead>
       <tbody className="divide-y">
@@ -127,7 +129,7 @@ export function AssetTable({
           return (
             <tr key={asset.id} className={isSelected ? "bg-primary/5" : "hover:bg-muted/30"}>
               {hasSelection && (
-                <td className={`sticky start-0 p-3 ${isSelected ? "bg-primary/5" : "bg-card"}`}>
+                <td className={`p-3 md:sticky md:start-0 ${isSelected ? "bg-primary/5" : "bg-card"}`}>
                   <input
                     type="checkbox"
                     checked={isSelected}
@@ -137,7 +139,7 @@ export function AssetTable({
                 </td>
               )}
               <td
-                className={`sticky ${hasSelection ? "start-10" : "start-0"} border-e p-4 ${isSelected ? "bg-primary/5" : "bg-card"}`}
+                className={`border-e p-4 md:sticky ${hasSelection ? "md:start-10" : "md:start-0"} ${isSelected ? "bg-primary/5" : "bg-card"}`}
               >
                 <Link
                   href={`/assets/${asset.id}`}
@@ -190,7 +192,7 @@ export function AssetTable({
                   )}
                 </>
               )}
-              <td className={`sticky end-0 p-2 ${isSelected ? "bg-primary/5" : "bg-card"}`}>
+              <td className={`p-2 md:sticky md:end-0 ${isSelected ? "bg-primary/5" : "bg-card"}`}>
                 <div className="flex justify-end gap-1">
                   <Button
                     variant="ghost"

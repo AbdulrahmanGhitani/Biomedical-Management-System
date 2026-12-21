@@ -31,7 +31,7 @@ import { can } from "@/lib/permissions";
 import type { Asset, Department, WorkOrder, WorkOrderDraft } from "@/lib/types";
 import { ApiError } from "@/lib/api/contracts";
 import { useAppLanguage } from "@/lib/api/hooks";
-import { translateUiCopy } from "@/lib/i18n";
+import { createTranslator, translateUiCopy } from "@/lib/i18n";
 import { ErrorState } from "@/components/api-states";
 
 const labels: Record<WorkOrder["status"], string> = {
@@ -107,6 +107,7 @@ function compareWorkOrderNumber(left: string, right: string) {
 
 export default function WorkOrdersPage() {
   const { language } = useAppLanguage();
+  const t = useMemo(() => createTranslator(language), [language]);
   const { user } = useAuth();
   const role = user?.role;
   const [deletedParam, setDeletedParam] = useUrlSearchParam("deleted", "false");
@@ -348,12 +349,13 @@ export default function WorkOrdersPage() {
             Filters
           </Button>
         </div>
+        <p className="mb-2 text-xs text-muted-foreground md:hidden">{t("tableScrollHint")}</p>
         <div aria-busy={loading} className="overflow-hidden rounded-xl border bg-card">
           <div className="max-w-full overflow-x-auto">
             <table className="w-full min-w-[1040px] text-sm">
               <thead className="border-b bg-muted/40 text-start text-xs text-muted-foreground">
                 <tr>
-                  <th className="sticky start-0 z-10 w-12 bg-muted/40 p-3">
+                  <th className="w-12 bg-muted/40 p-3 md:sticky md:start-0 md:z-10">
                     <input
                       aria-label="Select all work orders"
                       type="checkbox"
@@ -366,7 +368,7 @@ export default function WorkOrdersPage() {
                       }
                     />
                   </th>
-                  <th className="sticky start-10 z-10 border-e bg-muted/40 p-4 text-start font-medium">
+                  <th className="border-e bg-muted/40 p-4 text-start font-medium md:sticky md:start-10 md:z-10">
                     <button
                       type="button"
                       className="inline-flex items-center gap-1 font-medium hover:text-primary"
@@ -398,7 +400,7 @@ export default function WorkOrdersPage() {
                       Due {dueSort === "asc" ? "↑" : "↓"}
                     </button>
                   </th>
-                  <th className="sticky end-0 z-10 w-36 bg-muted/40 p-4 text-end font-medium">
+                  <th className="w-36 bg-muted/40 p-4 text-end font-medium md:sticky md:end-0 md:z-10">
                     Actions
                   </th>
                 </tr>
@@ -428,7 +430,7 @@ export default function WorkOrdersPage() {
                           }
                         >
                           <td
-                            className={`sticky start-0 p-3 ${selected.includes(item.id) ? "bg-primary/5" : "bg-card"}`}
+                            className={`p-3 md:sticky md:start-0 ${selected.includes(item.id) ? "bg-primary/5" : "bg-card"}`}
                           >
                             <input
                               aria-label={`${translateUiCopy(language, "Select work order")} ${item.number}`}
@@ -445,7 +447,7 @@ export default function WorkOrdersPage() {
                             />
                           </td>
                           <td
-                            className={`sticky start-10 border-e p-4 ${selected.includes(item.id) ? "bg-primary/5" : "bg-card"}`}
+                            className={`border-e p-4 md:sticky md:start-10 ${selected.includes(item.id) ? "bg-primary/5" : "bg-card"}`}
                           >
                             <Link href={`/workOrders/${item.id}`} className="block">
                               <div className="font-mono font-medium text-primary">
@@ -478,7 +480,7 @@ export default function WorkOrdersPage() {
                             {item.dueDate || "—"}
                           </td>
                           <td
-                            className={`sticky end-0 p-4 text-end ${selected.includes(item.id) ? "bg-primary/5" : "bg-card"}`}
+                            className={`p-4 text-end md:sticky md:end-0 ${selected.includes(item.id) ? "bg-primary/5" : "bg-card"}`}
                           >
                             <div className="flex justify-end gap-1">
                               <Button

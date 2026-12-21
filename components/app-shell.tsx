@@ -105,6 +105,14 @@ const rail = [
   },
 ];
 
+const disabledRailItems = new Set<ModuleName>([
+  "maintenance",
+  "inventory",
+  "contracts",
+  "logs",
+  "reports",
+]);
+
 const demoRoles = Object.keys(roleLabels) as Role[];
 const AppShellContext = createContext(false);
 
@@ -197,17 +205,37 @@ function AppShellLayout({ children }: AppShellProps) {
                 aria-label={translateUiCopy(language, "Primary navigation")}
                 className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto py-1"
               >
-                {visibleRail.map((item) => (
-                  <Link
-                    key={item.key}
-                    href={item.key === "dashboard" ? "/" : `/${item.key}`}
-                    onClick={() => setMobileOpen(false)}
-                    className={`flex w-16 flex-col items-center gap-1 rounded-lg p-2 text-[11px] ${activeRail === item.key ? "bg-[var(--surface-hover)] text-[var(--primary-text)]" : "text-[var(--text-muted)] hover:bg-[var(--surface-hover)]"}`}
-                  >
-                    <item.icon size={20} aria-hidden="true" />
-                    <span className="text-center">{t(item.label)}</span>
-                  </Link>
-                ))}
+                {visibleRail.map((item) => {
+                  const disabled = disabledRailItems.has(item.key);
+                  const className = `flex w-16 flex-col items-center gap-1 rounded-lg p-2 text-[11px] ${
+                    disabled
+                      ? "cursor-not-allowed font-sans text-[var(--text-muted)] opacity-50"
+                      : activeRail === item.key
+                        ? "bg-[var(--surface-hover)] text-[var(--primary-text)]"
+                        : "text-[var(--text-muted)] hover:bg-[var(--surface-hover)]"
+                  }`;
+                  const content = (
+                    <>
+                      <item.icon size={20} aria-hidden="true" />
+                      <span className="text-center">{t(item.label)}</span>
+                    </>
+                  );
+
+                  return disabled ? (
+                    <button key={item.key} type="button" disabled className={className}>
+                      {content}
+                    </button>
+                  ) : (
+                    <Link
+                      key={item.key}
+                      href={item.key === "dashboard" ? "/" : `/${item.key}`}
+                      onClick={() => setMobileOpen(false)}
+                      className={className}
+                    >
+                      {content}
+                    </Link>
+                  );
+                })}
               </nav>
               {canAny(role, ["settings.view"]) && (
                 <Link

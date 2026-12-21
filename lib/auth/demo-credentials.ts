@@ -1,1 +1,1 @@
-export const demoCredentialsPassword = "bms.suezDemo2026!";
+export const demoCredentialsPassword = "bms@suez";

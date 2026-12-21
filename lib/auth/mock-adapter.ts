@@ -146,47 +146,47 @@ const profileSeeds: User[] = [
 const demoHashes: Record<string, { salt: string; hash: string }> = {
   "demo-admin": {
     salt: "a31885c81a7fdc4f9570c02b2303b4fa",
-    hash: "a1432bb1ae0b356fcedd1d630f06e7875d0218264e9d1ce09e6f049d05b59ea8",
+    hash: "85b6b1f67afe23a999464b7836046ec079ec6e7bc5d1fe19137b6a0667625fe9",
   },
   "demo-supervisor": {
     salt: "6492d83f30d34b820880fec7161aac79",
-    hash: "06568431fca432c4b3f0be85bc2ee4b42f753d0a4641fa9aca2c94bd2da1b7a3",
+    hash: "4e6c33a03cb5d8c65c642ba4b8161569e7770e5bd9c817486f3e42cb7d63642a",
   },
   "demo-engineer": {
     salt: "622756e4ff3b312e8eb955c74e7a390e",
-    hash: "3fe9b1396094eb51cbc3631b609465ca4a988e80c5b01edf816b69bb64d11d60",
+    hash: "886f9dd3f9d1c836a25bc2c431773de7adbece8494448bd374aa58c8f19ab3da",
   },
   "demo-technician": {
     salt: "33e604520742b60f356ab93ad5e13bab",
-    hash: "ff471dd0ebadd501d4677062b6c3173ed04821b2b9befbbf54a3e83d131b52fc",
+    hash: "7743550cfbc8136358483859f51f9a2c494ac1a4269369501b833505e9047338",
   },
   "user-icu-staff": {
     salt: "57238f64a6caea4db8bdef93fe154229",
-    hash: "7e971738bb8b219d5302357785fa52162a72ca4c318424c95c48166376983e77",
+    hash: "b7c90ad8f58216b0de3ac817f862cb3eb55c69afc5f346a61648434a43f601ab",
   },
   "user-icu-head": {
     salt: "1a860b32f9a6b299c99abf52fa88e762",
-    hash: "4f1dd005476e9064c322a49256eed94649276c424fff2fef4f72eed0dded679f",
+    hash: "1846aa89b48faffdf7a3d5e3bb02eaec5d44f79ea7ad75e32d3184a0c7141ab7",
   },
   "user-er-head": {
     salt: "58f04134489cf823beb997617f863c0b",
-    hash: "664e285e584b877240e0d611d5e1ddc430b6fda8d8470baca562a795af4da81e",
+    hash: "898f268d3ac36044645d4752f1c7fd8bbb7ac90922efd75257791e494f4e7acf",
   },
   "user-er-staff": {
     salt: "d24e4a41098231ab6ad1ca3e56774f6a",
-    hash: "3ba3a929567382b4da208dc5bba518419a7ab32e6cf4f42b2bdbedc7ae411571",
+    hash: "b15797f515d70c9db6a7267c9d737a11f41896a3c4912e71ed9effb16561cda8",
   },
   "demo-ambulance": {
     salt: "9f0f66de4d090775ab3e26b9094c605b",
-    hash: "090e32bedae5b18b08c3c165a5ca0c797e0b9f32623097d410548492e68c0e42",
+    hash: "e7ec09c8ab9a2aa577b674c3fc9207f5c40b968bf09229f8413ad8105d303f7b",
   },
   "demo-storekeeper": {
     salt: "9fa7b1df48c356814d5a3da2b6b1e450",
-    hash: "f00426dc3f8550f93d91fb2e813c07775b68ce67602ea5841edd4cbbf08e9a6f",
+    hash: "52fe9a4aa2082865edcf6fe7b14e06482c627b83eb7fbab090078bcc85c2a14b",
   },
   "demo-management": {
     salt: "7689288ad02ce58177094f8817379dba",
-    hash: "82b5e0ea48650788589439629783dd83a898c0fd62a32cfda62b1c6bb4327892",
+    hash: "97c33b5344feda35a7b3d656c8ee9b9871578171291d9296a02645c8a4530b22",
   },
 };
 

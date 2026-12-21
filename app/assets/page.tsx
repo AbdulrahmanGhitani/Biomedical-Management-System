@@ -435,6 +435,7 @@ export default function AssetsPage() {
             <Download />
           </Button>
         </div>
+        <p className="mb-2 text-xs text-muted-foreground md:hidden">{t("tableScrollHint")}</p>
         <div className="overflow-hidden rounded-xl border bg-card">
           <div className="max-w-full overflow-x-auto">
             <AssetTable

@@ -416,6 +416,9 @@ export function DepartmentWorkspace({ id }: { id: string }) {
               </div>
             </CardHeader>
             <CardContent>
+              <p className="mb-2 text-xs text-muted-foreground md:hidden">
+                {t("tableScrollHint")}
+              </p>
               <div className="overflow-hidden rounded-lg border">
                 <div className="overflow-x-auto">
                   <AssetTable
@@ -466,6 +469,9 @@ export function DepartmentWorkspace({ id }: { id: string }) {
               </div>
             </CardHeader>
             <CardContent>
+              <p className="mb-2 text-xs text-muted-foreground md:hidden">
+                {t("tableScrollHint")}
+              </p>
               <div className="overflow-hidden rounded-lg border">
                 <div className="overflow-x-auto">
                   <AssetTable

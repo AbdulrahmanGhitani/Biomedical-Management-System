@@ -196,18 +196,20 @@ export default function Page() {
                   key={item.text}
                   className="flex flex-col gap-3 border-b p-4 last:border-b-0 sm:flex-row sm:items-center"
                 >
-                  <CircleAlert
-                    className={
-                      item.level === "Critical"
-                        ? "text-destructive"
-                        : item.level === "High"
-                          ? "text-amber-600"
-                          : "text-primary"
-                    }
-                  />
-                  <span className="rounded-full border px-2 py-1 text-xs font-medium">
-                    {item.level}
-                  </span>
+                  <div className="flex items-center gap-2 sm:contents">
+                    <CircleAlert
+                      className={
+                        item.level === "Critical"
+                          ? "text-destructive"
+                          : item.level === "High"
+                            ? "text-amber-600"
+                            : "text-primary"
+                      }
+                    />
+                    <span className="rounded-full border px-2 py-1 text-xs font-medium">
+                      {item.level}
+                    </span>
+                  </div>
                   <Link href={item.href} className="min-w-0 flex-1 font-medium hover:text-primary">
                     {item.text}
                     <span className="ms-2 text-xs text-muted-foreground">Open now</span>
